@@ -1,22 +1,18 @@
-# Regálame 6.4 D3 — actualización del piloto existente
-Mantiene el Worker `regalame-piloto-64-d2`, la dirección publicada y la base D1 actual. Sin pagos reales. La versión antigua Regalame 6.0 no cambia.
-
-## Antes de subir archivos a GitHub
-En D1, seleccionar EXCLUSIVAMENTE `regalame-piloto-64-d2`. En Console ejecutar:
-```sql
-PRAGMA table_info(pilot_lists);
-```
-Si `recipient_name` y `celebration_date` no existen, ejecutar por separado:
-```sql
-ALTER TABLE pilot_lists ADD COLUMN recipient_name TEXT CHECK(recipient_name IS NULL OR length(recipient_name) BETWEEN 1 AND 60);
-ALTER TABLE pilot_lists ADD COLUMN celebration_date TEXT CHECK(celebration_date IS NULL OR length(celebration_date)=10);
-```
-Confirmar nuevamente con PRAGMA. Si existe alguno, ejecutar SOLO el que falta. No borrar tablas ni ejecutar las migraciones 0001/0002 de nuevo: el esquema anterior se creó manualmente. Se conservan las listas y aportes de D2. Las filas históricas tienen los dos campos nuevos nulos.
-
+# Regálame 6.4 D5 — importación de enlaces Lider
+Actualización sobre D4 sin cambios de dirección, Worker, base D1 ni tasas. Sin pagos reales.
+## Base de datos
+No hacer cambios. D5 reutiliza la base actual y conserva las listas, regalos, aportes e invitaciones.
 ## Publicación
-Subir los cinco archivos, descomprimidos del ZIP, a la raíz del mismo repositorio existente `regalame-piloto-64-d2`. No abrir/regenerar el tar ni cambiar el nombre del Worker. El commit a main activa la publicación automáticamente. No ejecutar los scripts antiguos incluidos para otras versiones.
+1. Descomprime el ZIP y sube sus cinco archivos a la raíz del repositorio existente `regalame-piloto-64-d2` (Add file → Upload files). No descomprimas el tar interno.
+2. Haz commit en main (por ejemplo «Regálame 6.4 D5 – Importador Lider»).
+3. Espera el build en Cloudflare.
 - Build command (sin cambios): `tar -xzf regalame-source.tar.gz && npm run typecheck && npm run build`
 - Deploy command (sin cambios): `npx wrangler@4.177.0 deploy`
-- Root directory: /
-- Para revisar demos históricas localmente, usar `npm run dev` o `npm run build -- --mode demo`. El build normal (production) oculta las rutas de demo, excepto las invitaciones históricas.
-- No ingresar datos personales ni dinero real durante el piloto.
+- URL publicada: https://regalame-piloto-64-d2.piliovallel.workers.dev/regalame
+- No ejecutar scripts antiguos ni migraciones.
+## Prueba manual
+Desde el enlace privado de una lista de prueba, abre Agregar regalo → Por link y pega el enlace completo:
+https://www.lider.cl/ip/Refrigerador-Side-by-Side-No-Frost-555-Litros-MDRS710FGE50IN-Midea/00694046194209
+El piloto inicia la búsqueda al pegar un enlace válido. También puedes pulsar Importar automáticamente. Revisa y edita los campos antes de guardar.
+Si la tienda no permite acceder a sus datos, verás el nombre sugerido desde el enlace y la tienda Lider; ingresa el precio y demás datos manualmente, sin perder el enlace. No se inventan precio, descripción ni foto. El precio de catálogo puede cambiar. La foto puede depender de disponibilidad del CDN oficial.
+La consulta real desde el Worker publicado, Safari móvil y Chrome móvil queda pendiente de verificar. Usa únicamente datos ficticios para las listas.
