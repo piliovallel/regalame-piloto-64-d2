@@ -38,6 +38,7 @@
   ],
   "vars": {
     "PILOT_SERVICE_RATE_BPS": "0",
-    "PILOT_WITHDRAWAL_RATE_BPS": "400"
+    "PILOT_WITHDRAWAL_RATE_BPS": "400",
+    "PILOT_ADMIN_HASH": "b6c26d277f23be512ef599e9aab33c58a0c3abea03a6f7a0db1ba91291fb66b2"
   }
 }
